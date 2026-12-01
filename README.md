@@ -1,131 +1,100 @@
 # mark-academic-slide
 
-A 16:9 slide template for academic talks, in two matching formats: one LaTeX file (Beamer, XeLaTeX) and one HTML file (reveal.js).
+A 16:9 slide template for academic talks in two formats: PowerPoint and HTML (reveal.js).
 
-Version 1.0. MIT license.
+Version 1.1.0. MIT license.
 
-Both formats share one design: white pages, Noto fonts for English and Traditional Chinese, the Okabe-Ito color palette, and the same geometry, so a PDF and an HTML talk look alike. The demo deck shows lists, blocks, a figure with a credit line, a table, equations, code, and a palette slide. The Beamer theme is written from scratch; its page layout follows Metropolis.
-
-## Install
-
-You need TeX Live with XeLaTeX, Beamer, xeCJK, unicode-math, listings, and `latexmk` for the PDF. The HTML deck needs only a browser and a network connection. Clone the repository and download the Noto fonts for LaTeX once (about 36 MB, needs `curl`):
-
-```bash
-git clone https://github.com/oumarkme/slide_template.git
-cd slide_template
-bash fonts/download.sh
-```
+Both formats share white pages, titles on a thin gray rule, the Okabe-Ito color palette, and the same positions and type sizes. Slides are numbered, and both print with lines for notes.
 
 ## Quick start
 
 ```bash
-cd latex && latexmk template.tex     # writes template.pdf, 13 pages
+git clone https://github.com/oumarkme/slide_template.git
 ```
 
-Then open `html/index.html` in a browser. The PDF and the HTML deck contain the same 13 slides, and the browser tab shows the author name from the title page.
+| Format | Start | Needs |
+|---|---|---|
+| PowerPoint | Double-click `pptx/template.potx`. PowerPoint opens a new copy, so the template stays unchanged. | PowerPoint |
+| HTML | Open `html/index.html` in a browser. | A browser and a network connection |
 
 ## Contents
 
 | Path | Content |
 |---|---|
-| `latex/template.tex` | One self-contained file: the Beamer theme (part 1) and the demo deck (part 2). `template.pdf` is the build. |
-| `latex/latexmkrc` | Selects XeLaTeX and points it at `fonts/`. |
-| `html/index.html` | One self-contained file: theme CSS in `<style>`, a small script, and the demo deck. |
-| `fonts/` | `download.sh` fetches the fonts; `OFL.txt` is their license. The font files are not in the repository. |
-| `figures/` | The simulated demo figure. |
-| `tools/` | Scripts that build both formats and measure how far they differ. |
+| `pptx/` | `template.potx` with four layouts: Title Slide, Title and Content, Section Header, and Blank. |
+| `html/` | `index.html` (theme, script, and a 13-slide demo deck in one file) and its simulated demo figure. |
+| `tools/` | A screenshot check for the HTML deck and the script that draws the demo figure. |
 
-## Usage
+## Print for note-taking
 
-### LaTeX deck
+| Format | Handout with lines | Full-page slides |
+|---|---|---|
+| PowerPoint | File > Print > Handouts, 3 Slides | File > Print > Full Page Slides |
+| HTML | Add `?handout` to the address, then print on A4 or Letter | Add `?print-pdf` to the address, then print with margins set to none |
 
-1. Copy `latex/template.tex` to a new file, for example `latex/my-talk.tex`. Keep it in `latex/` so `latexmkrc` finds the fonts. For another folder, copy `latex/latexmkrc` there and adjust the relative paths.
-2. Keep part 1 (the theme) unchanged. Edit part 2: the title block and the slides.
+The HTML handout puts three slides on each page with eight note lines beside each one. Chrome keeps the fills and rules without the "Background graphics" option. Slide numbers are on by default; the title slide has none.
 
-   ```latex
-   % ======== Part 2: your talk ========
-   \title{Talk title}
-   \author{Your Name}
-   % \footertext{Your Name \textbullet{} Talk title}   % optional left footer; empty by default
-   ```
+## HTML deck
 
-3. Build with `cd latex && latexmk my-talk.tex`. Without latexmk, run `OPENTYPEFONTS=../fonts//: TTFONTS=../fonts//: xelatex my-talk.tex` twice; the trailing colons keep the default search paths.
+Copy `html/index.html` and put your images next to it. Each slide is one `<section>`. Leave the `<style>` and `<script>` blocks unchanged.
 
 | Need | Write |
 |---|---|
-| Section page and outline | `\section{Name}`, `\tableofcontents` |
-| Slide | `\begin{frame}{Title} ... \end{frame}` |
-| Standout slide (large centered text, no footer or number) | `\begin{frame}[standout] Thank you \end{frame}` |
-| Blocks | `block`, `alertblock`, `exampleblock` environments |
-| Emphasis | `\alert{text}` (vermillion), `\emph{text}` |
-| Figure credit | `\credit{Adapted from ...}` |
-| Code | `\begin{frame}[fragile]` with `\begin{codebox}\begin{lstlisting}[language=Python] ... \end{lstlisting}\end{codebox}` |
-| Table | `tabular` with `booktabs` rules |
-| Math | standard LaTeX math; write bold italic with `\boldsymbol{}` and do not load `amssymb` |
-| Chinese | type it directly; technical terms can stay in English |
+| Title page | `<section class="title" data-nonumber>` with `h1` and `div.subtitle` |
+| Section page | `<section class="section">` with `h2` and `div.subtitle` |
+| Normal slide | `<section>` with `h2` and `div.body` |
+| Blank slide | `<section>` with your own content |
+| Lists | `ul` or `ol`, up to three levels |
+| Blocks | `div.block`, plus `alert-block` or `example-block`, with `strong` (title) and `p` |
+| Two columns | `div.columns` with two children |
+| Figure | `figure` with `img` and `figcaption.caption` |
+| Table | `table` with `thead`; add `class="num"` to numeric cells |
+| Math | `$...$` and `$$...$$` (KaTeX) |
+| Code | `<pre><code class="language-python" data-trim data-noescape>` |
+| Emphasis | `span.alert`, `em` |
+| Speaker notes | `<aside class="notes">` |
 
-For colors, use `oiBlue`, `oiVermillion`, `oiGreen`, and the grays `oiInk`, `oiMuted`, and `oiRule`.
+Footer: `data-number` on `<div class="slides">` shows slide numbers; `data-date="..."` and `data-footer="..."` add a date and a footer text. `data-nonumber` on a slide hides its footer.
 
-### HTML deck
+While presenting: arrow keys or Space change slides, `F` is fullscreen, `Esc` shows the overview, `S` opens the speaker view, and `?` lists all keys.
 
-1. Copy `html/index.html` and rename it, for example `my-talk.html`. It holds the theme, so nothing else is needed.
-2. Put your images next to it and fix the `src` paths. The demo figure path (`../figures/demo-concordance.png`) works only inside this repository.
-3. Edit the slides between the `<div class="slides">` tags. Each slide is one `<section>`. Start from the demo slide closest to what you need and delete the others. Leave the `<style>` and `<script>` blocks alone unless you want to change the design.
-4. Open the file in a browser. No server or build step is needed.
+### Window size
 
-The left footer is empty by default. To add text, set it on the container: `<div class="slides" data-footer="Your Name • Talk title">`.
+The slide follows the shape of the window.
 
-| Need | Write |
+| Window | Slide (px) |
 |---|---|
-| Title page | `<section class="titlepage" data-nonumber>` with `h1`, `.subtitle`, `hr`, `.author`, `.date`, `.institute` |
-| Section page | `<section class="sectionpage" data-nonumber><div class="inner"><h2>Name</h2><div class="bar"></div></div></section>` |
-| Normal slide | `<section><h2 class="frametitle">Title</h2><div class="frame-body"> ... </div></section>` |
-| Standout slide | `<section class="standout" data-nonumber>` |
-| Blocks | `<div class="block">`, `class="block alert-block"`, `class="block example-block"`, each with `.block-title` and `.block-body` |
-| Two columns | `<div class="columns">` with `<div class="col-46">` and `<div class="col-52">` |
-| Table | `<table>`; add `class="num"` to numeric cells and a `<p class="caption muted">` below |
-| Figure credit | `<p class="credit">Adapted from ...</p>` |
-| Code | `<div class="codebox"><pre><code class="language-python" data-trim data-noescape> ... </code></pre></div>` |
-| Math | `$x^2$` inline, `$$ ... $$` displayed (KaTeX) |
-| Emphasis | `<span class="alert">text</span>`, `<em>text</em>` |
-| Speaker notes | `<aside class="notes">text</aside>` inside a `<section>` |
-| Chinese | type it directly |
+| 16:9 or wider | 720 high, up to 1728 wide |
+| Between 4:3 and 16:9 | 1280 wide, taller than 720 |
+| Narrower than 4:3, such as a phone held upright | 720 to 1280 wide, so text is relatively larger; columns stack when the slide is under 1000 wide |
 
-Slides marked `data-nonumber` are not counted in the frame counter, as in Beamer. The browser tab shows the text of the `.author` line on the title page.
-
-While presenting: arrow keys or Space change slides, `F` goes fullscreen, `Esc` shows the overview, `S` opens the speaker view, and `?` lists all shortcuts. To save a PDF, add `?print-pdf` to the address and print from Chrome with margins set to none.
+If a slide's content does not fit, its text shrinks to as little as 55%. Split slides that need more. Printing uses 1280 x 720 slides.
 
 ## Design
 
-* Every page is pure white (`#FFFFFF`), including the last slide. Text is `#1F2328`. Frame titles have no fill; a thin blue line under the title shows progress. For a dark title bar, set `\setbeamercolor{frametitle}{fg=oiPaper, bg=oiInk}` in part 1 of `template.tex` and `background: var(--ink); color: var(--paper)` on `.frametitle` in the CSS.
-* One accent, Okabe-Ito blue (`#0072B2`), marks progress lines, block rules, and links. Vermillion (`#D55E00`) marks `\alert` text and warnings; bluish green (`#009E73`) marks examples. The other palette colors appear only on the palette slide. Use color only where it makes a slide easier to read.
-* The base size is 10 pt on a 160 x 90 mm page. In HTML, 1 TeX pt equals 2.81 px on a 1280 x 720 grid, which reveal.js scales to the window.
+Positions are px on the 1280 x 720 grid; 1 pt is 4/3 px.
 
-## Fonts and versions
+* Left and right edge of text, rules, and footer: 97.6 px from the slide edge.
+* Title rule: 1.25 pt (about 2 px), gray `#9AA0A6`.
+* Type: 28 pt bold titles; 24, 20, and 18 pt for list levels 1 to 3; 12 pt footer. Body line spacing is single.
+* Text is `#1F2328`; footer and section descriptions are `#4D5258`.
+* Theme accents: blue `#0072B2`, vermillion `#D55E00`, bluish green `#009E73`, orange `#E69F00`, sky blue `#56B4E9`, and reddish purple `#CC79A7`.
 
-* PDF: Noto Sans (text), Noto Sans Mono (code), Noto Sans CJK TC (Traditional Chinese), Latin Modern Math (math). Files come from `fonts/`, which `latexmkrc` adds to the search path; no system install is needed.
-* HTML: Noto Sans, Noto Sans TC, and Noto Sans Mono from Google Fonts through `@import` in the `<style>` block. KaTeX draws math in Computer Modern, so equations look the same in both formats. Offline, the browser's default sans-serif and monospace fonts are used and line breaks may shift slightly.
-* HTML libraries load from jsDelivr at pinned versions: reveal.js 6.0.2 (with its highlight, math, and notes plugins) and KaTeX 0.19.1. To update, change the version in the `<link>` and `<script>` tags and in the `katex` setting of the script.
-* To fetch the LaTeX fonts by hand, save `NotoSans-{Regular,Bold,Italic,BoldItalic}.ttf` and `NotoSansMono-{Regular,Bold}.ttf` (from `github.com/notofonts/notofonts.github.io`, folders `fonts/NotoSans/unhinted/ttf/` and `fonts/NotoSansMono/unhinted/ttf/`) and `NotoSansCJKtc-{Regular,Bold}.otf` (from `github.com/notofonts/noto-cjk`, folder `Sans/OTF/TraditionalChinese/`) into `fonts/`.
-* The Noto fonts are licensed under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+## Fonts
 
-## How the two formats stay alike
+| Format | Latin | Traditional Chinese | Code |
+|---|---|---|---|
+| PowerPoint | Aptos | Microsoft JhengHei | |
+| HTML | Arial (fallback Helvetica, Liberation Sans) | Microsoft JhengHei, PingFang TC, or Noto Sans CJK TC | Consolas, Menlo, or DejaVu Sans Mono |
 
-1. Both formats use the same grid: 160 x 90 mm in LaTeX, 1280 x 720 px in HTML.
-2. The CSS copies the Beamer lengths: type sizes (10, 9, 8, 7, 12, and 14.4 pt), margins (7 mm), the title bar, line spacing (1.15), block spacing, and the 1.2 pt accent lines.
-3. A short script (`markAcademicSlide()`) numbers the slides, skipping `data-nonumber` slides as Beamer does, and fills the progress line and the footer.
-4. Hyphenation is off in LaTeX so line breaks match the browser.
-
-Limits: line breaks can differ by a word when a line is almost full, and code tokens can split differently because LaTeX `listings` and highlight.js use different tokenizers. pdfLaTeX is not supported; use XeLaTeX.
+The HTML deck uses installed fonts only. Line breaks differ between the formats because Arial is wider than Aptos. Aptos is a Microsoft cloud font; older or offline PowerPoint may substitute it. reveal.js 6.0.2 and KaTeX 0.19.1 load from jsDelivr.
 
 ## Test
 
-`tools/build_and_compare.sh <scratch_dir> <playwright_dir> [python]` builds the PDF, screenshots the HTML deck at 1280 x 720 with headless Chromium, and prints the mean absolute pixel difference (0 to 255) per slide. It needs Playwright with Chromium, Node 20 or later, `pdftoppm`, and Python with Pillow. On the demo deck the values range from 0.7 to 9.4. A value near 0 means the two formats are identical; a jump above 10 after an edit means a layout drift worth inspecting in `<scratch_dir>/cmp/`.
-
-`tools/make_demo_figure.py` redraws the demo figure from simulated data.
+`node tools/html_to_png.cjs html/index.html <out_dir> [WxH] [playwright_dir]` saves one PNG per slide at the given window size and reports slides that shrink or overflow. It needs Node.js 18 or later and Playwright with Chromium. `python tools/make_demo_figure.py html/demo-concordance.png` redraws the demo figure (matplotlib and NumPy).
 
 ## Credits
 
-The page layout follows the Metropolis Beamer theme by Matthias Vogelgesang and contributors (CC BY-SA 4.0). The theme code here is an independent implementation. The color palette is from Okabe and Ito (2008), *Color Universal Design*, https://jfly.uni-koeln.de/color/. reveal.js and KaTeX are MIT licensed.
+The palette is from Okabe and Ito (2008), *Color Universal Design*, https://jfly.uni-koeln.de/color/. reveal.js and KaTeX are MIT licensed.
 
-Author: Jen-Hsiang Ou, Ph.D. Released under the MIT license (`LICENSE`); the Noto fonts keep their own license (`fonts/OFL.txt`).
+Author: Jen-Hsiang Ou, Ph.D. Released under the MIT license (`LICENSE`).

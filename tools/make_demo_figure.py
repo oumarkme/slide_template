@@ -1,13 +1,13 @@
-"""Draws the demo figure used by both slide templates.
+"""Draws the demo figure of the HTML slide template.
 
 The data are simulated. Colors are Okabe-Ito; markers and line styles differ
 so the groups survive gray printing.
 
 Usage: python make_demo_figure.py <out.png>
-Output: opaque white PNG, 300 dpi, 90 x 62 mm, Noto Sans text of 10 pt.
+Output: opaque white PNG, 300 dpi, 90 x 62 mm, Arial (or Liberation Sans) text
+of 10 pt.
 """
 
-import os
 import sys
 
 import matplotlib
@@ -15,10 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # pylint: disable=wrong-import-position
 import numpy as np  # pylint: disable=wrong-import-position
-from matplotlib import font_manager  # pylint: disable=wrong-import-position
 
-_FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
-                         "fonts")
+_FONTS = ["Arial", "Liberation Sans", "DejaVu Sans"]
 _GRAY = "#4D5258"
 # (label, color, marker, line style, saturation rate)
 _SERIES = (
@@ -34,10 +32,7 @@ def main(out: str) -> None:
     Args:
       out: Path of the PNG file to write.
     """
-    for name in ("NotoSans-Regular", "NotoSans-Italic", "NotoSans-Bold"):
-        font_manager.fontManager.addfont(
-            os.path.join(_FONT_DIR, f"{name}.ttf"))
-    plt.rcParams.update({"font.family": "Noto Sans", "font.size": 10})
+    plt.rcParams.update({"font.family": _FONTS, "font.size": 10})
     depth = np.array([5, 10, 15, 20, 30, 40, 60])
     fig, ax = plt.subplots(figsize=(90 / 25.4, 62 / 25.4))
     for label, color, marker, line, rate in _SERIES:

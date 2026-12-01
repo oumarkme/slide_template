@@ -2,574 +2,304 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Jen-Hsiang Ou, Ph.D.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slide Template</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
   <style>
 /*
- * mark-academic-slide theme for reveal.js.
- * Companion of the theme in ../latex/template.tex: same geometry, colors, and
- * type scale.
- *
- * Design grid: 1280 x 720 px = 160 x 90 mm, so 1 TeX pt = 2.81 px. Font sizes
- * are the Beamer sizes of a 10 pt deck. Fonts load from Google Fonts; offline,
- * the browser's default sans-serif and monospace fonts are used and line
- * breaks may shift slightly.
+ * Companion of ../pptx/template.potx. Lengths are px on a slide that is
+ * 1280 x 720 at 16:9 (1 pt = 4/3 px). The script resizes the slide to the
+ * window's aspect ratio, so heights are percentages or flexible.
  */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap');
-
 :root {
-  /* Okabe-Ito (Okabe & Ito, 2008) */
-  --oi-orange: #e69f00;
-  --oi-sky: #56b4e9;
-  --oi-green: #009e73;
-  --oi-yellow: #f0e442;
-  --oi-blue: #0072b2;
-  --oi-vermillion: #d55e00;
-  --oi-purple: #cc79a7;
-  --oi-black: #000000;
-  /* Grays */
+  /* Theme colors of the PowerPoint template (Okabe-Ito accents) */
   --ink: #1f2328;
-  --paper: #ffffff;
   --muted: #4d5258;
-  --rule: #d9d9d9;
-  --code-bg: #f2f2f2;
-  --block-title-bg: #e8e8e8;
-  --block-body-bg: #f5f5f5;
+  --rule: #9aa0a6; /* title rules, as PowerPoint renders the .potx */
+  --fill: #f5f5f5;
+  --blue: #0072b2;
+  --vermillion: #d55e00;
+  --green: #009e73;
+  --orange: #e69f00;
+  --sky: #56b4e9;
+  --yellow: #f0e442;
+  --purple: #cc79a7;
+  --black: #000000;
 
-  --font-sans: 'Noto Sans', 'Noto Sans TC', sans-serif;
-  --font-mono: 'Noto Sans Mono', 'Noto Sans TC', monospace;
-  /* Type scale in pt: 10 normal, 9 small, 8 foot, 7 script, 12 heading, 14.4 display. */
-  --fs: 28.1px;
-  --fs-small: 25.3px;
-  --fs-foot: 22.5px;
-  --fs-script: 19.7px;
-  --fs-heading: 33.7px;
-  --fs-display: 40.5px;
-  --lh: 1.38;
-  --lh-small: 1.406;
-  --margin-x: 56px; /* 7 mm */
-  --bar-h: 80px; /* frame title */
-  --line: 3.4px; /* accent lines, 1.2 pt */
+  /* Installed fonts only, most widely available first */
+  --sans: Arial, Helvetica, 'Liberation Sans', 'Microsoft JhengHei',
+    'PingFang TC', 'Noto Sans CJK TC', 'Noto Sans TC', sans-serif;
+  --mono: Consolas, Menlo, 'DejaVu Sans Mono', 'Courier New', monospace;
 }
 
 /* ---- Base ---- */
-html,
-body {
-  background: var(--paper);
-}
+html, body { background: #fff; }
 .reveal {
-  font: 400 var(--fs) / var(--lh) var(--font-sans);
+  --edge: 97.6px; /* left and right edge of text, rules, and footer */
+  font: 400 32px / 1.15 var(--sans);
   color: var(--ink);
-  font-variant-numeric: lining-nums proportional-nums;
 }
-.reveal .slides {
-  text-align: left;
-}
+.reveal.narrow { --edge: 44px; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.reveal .slides { text-align: left; }
 .reveal .slides > section {
-  width: 1280px;
-  height: 720px;
+  height: 100%;
   padding: 0;
   box-sizing: border-box;
-  background: var(--paper);
-  text-align: left;
 }
-.reveal .slides > section.present {
+.reveal .slides > section.present,
+.reveal-print .reveal .slides section {
   display: flex !important;
   flex-direction: column;
 }
-.reveal p {
-  margin: 0;
-}
-.reveal strong,
-.reveal b {
-  font-weight: 700;
-}
-.reveal em {
-  font-style: italic;
-}
-.reveal a {
-  color: var(--oi-blue);
-  text-decoration: none;
-}
-.reveal .alert {
-  color: var(--oi-vermillion);
-}
-.reveal .muted {
-  color: var(--muted);
-}
-.reveal sub,
-.reveal sup {
-  font-size: 0.7em;
-  line-height: 0;
-}
-.reveal .controls,
-.reveal .progress,
-.reveal .slide-number {
-  display: none !important;
-} /* reveal chrome */
+.reveal-print .reveal .slides section { height: 720px !important; }
+.reveal p { margin: 0; }
+.reveal em { font-style: italic; }
+.reveal strong { font-weight: 700; }
+.reveal a { color: var(--blue); }
+.reveal .alert { color: var(--vermillion); }
+.reveal sub, .reveal sup { font-size: 0.65em; line-height: 0; }
+.reveal .progress { display: none; }
+.reveal .controls { color: var(--muted); }
 
-/* Headings share one reset */
-.reveal .frametitle,
-.reveal .titlepage h1,
-.reveal .sectionpage h2 {
-  margin: 0;
-  font-weight: 700;
+/* ---- Titles sit on a gray rule ---- */
+.reveal h1,
+.reveal h2 {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  margin: 0 var(--edge);
+  padding: 0 0 13px;
+  border-bottom: 2px solid var(--rule);
+  font: 700 37.3px / 0.97 var(--sans);
   color: var(--ink);
   text-transform: none;
   letter-spacing: 0;
-  text-align: left;
+  text-shadow: none;
+}
+.reveal h2 { height: 118px; }
+
+/* ---- Title page, section page ---- */
+.reveal section.title h1 { height: 51.95%; padding-bottom: 8px; }
+.reveal section.section h2 { height: 66.8%; padding-bottom: 9px; }
+.reveal .subtitle {
+  margin: 0 var(--edge);
+  padding-top: 14px;
+  font-size: 26.7px;
+}
+.reveal .subtitle p + p { margin-top: 14px; }
+.reveal section.section .subtitle {
+  padding-top: 16px;
+  color: var(--muted);
 }
 
-/* ---- Frame: title with progress line, centered body, footer ---- */
-.reveal .frametitle {
-  flex: none;
-  position: relative;
-  height: var(--bar-h);
-  padding: 0 27px;
-  font-size: var(--fs-heading);
-  line-height: var(--bar-h);
-  white-space: nowrap;
-}
-.reveal .frametitle::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(-1 * var(--line));
-  height: var(--line);
-}
-.reveal .frametitle::after,
-.reveal .sectionpage .bar {
-  /* progress: blue up to --p (set by the JS), gray after */
-  background: linear-gradient(
-    to right,
-    var(--oi-blue) calc(var(--p, 0) * 100%),
-    var(--rule) 0
-  );
-}
-.reveal .frame-body {
+/* ---- Content ---- */
+.reveal .body {
   flex: 1 1 auto;
   min-height: 0;
-  margin-top: 3px;
-  padding: 0 var(--margin-x) 67px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  margin: 0 var(--edge) 56px; /* the bottom margin holds the footer */
+  padding-top: 15px;
+  font-size: calc(1em * var(--fit, 1)); /* the script shrinks full slides */
 }
-.reveal .footer {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 50px;
-  height: 0;
-  font-size: var(--fs-script);
-  line-height: 1;
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
+.reveal .body > * + * { margin-top: 0.7em; }
 
-/* ---- Title page ---- */
-.reveal section.titlepage {
-  justify-content: center;
-  padding: 0 var(--margin-x) 16px;
-}
-.reveal .titlepage h1 {
-  font-size: var(--fs-display);
-  line-height: 1.44;
-}
-.reveal .titlepage .subtitle {
-  margin-top: 15px;
-  font-size: var(--fs-heading);
-}
-.reveal .titlepage hr {
-  margin: 39px 0 0;
-  border: 0;
-  border-top: var(--line) solid var(--oi-blue);
-}
-.reveal .titlepage .author,
-.reveal .titlepage .date {
-  margin-top: 6px;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
-}
-.reveal .titlepage .author {
-  margin-top: 60px;
-}
-.reveal .titlepage .institute {
-  margin-top: 19px;
-  font-size: var(--fs-script);
-  line-height: 1.43;
-}
-
-/* ---- Section page and standout page ---- */
-.reveal section.sectionpage {
-  justify-content: center;
-  align-items: center;
-  padding-bottom: 47px;
-}
-.reveal .sectionpage .inner {
-  width: 618px;
-}
-.reveal .sectionpage h2 {
-  font-size: var(--fs-display);
-  line-height: 1.39;
-}
-.reveal .sectionpage .bar {
-  margin-top: 19px;
-  height: var(--line);
-}
-.reveal section.standout {
-  justify-content: center;
-  align-items: center;
-}
-.reveal .standout .frame-body {
-  justify-content: center;
-  align-items: center;
-}
-.reveal .standout-text {
-  font-size: var(--fs-display);
-  font-weight: 700;
-  text-align: center;
-}
-.reveal .standout .footer,
-.reveal .titlepage .footer,
-.reveal .sectionpage .footer {
-  display: none;
-}
-
-/* ---- Lists (Beamer itemize: 10 pt, nested 9 pt) ---- */
-.reveal ul,
-.reveal ol {
+.reveal ul, .reveal ol {
+  display: block;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: block;
 }
 .reveal li {
   position: relative;
-  margin: 5px 0 0;
-  padding-left: 55px;
+  margin-top: 0.4167em; /* 10 pt */
+  padding-left: 0.75em;
 }
-.reveal li::before {
-  position: absolute;
-  left: 33px;
-}
-.reveal ul > li::before {
-  content: '\2022';
-}
-.reveal ol {
-  counter-reset: item;
-}
-.reveal ol > li {
-  counter-increment: item;
-}
+.reveal li:first-child { margin-top: 0; }
+.reveal ul > li::before { content: '\2022'; position: absolute; left: 0; }
+.reveal ol { counter-reset: item; }
+.reveal ol > li { counter-increment: item; padding-left: 1.1em; }
 .reveal ol > li::before {
   content: counter(item) '.';
-  left: 32px;
+  position: absolute;
+  left: 0;
 }
-.reveal li > ul,
-.reveal li > ol {
-  margin-top: 4px;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
-}
-.reveal li li {
-  margin-top: 0;
-}
-.reveal li > ul > li::before {
-  left: 35px;
-}
-.reveal li > ol > li::before {
-  left: 26px;
-}
+/* Level 2: 20 pt, level 3: 18 pt, both 5 pt apart */
+.reveal li > ul, .reveal li > ol { font-size: 0.8333em; }
+.reveal li li > ul, .reveal li li > ol { font-size: 0.9em; }
+.reveal li li, .reveal li li:first-child { margin-top: 0.25em; }
 
-/* Table of contents: plain items, spaced by --toc-gap */
-.reveal ul.toc {
-  margin-top: -28px;
-}
-.reveal ul.toc > li {
-  margin-top: 0;
-  padding-left: 0;
-}
-.reveal ul.toc > li + li {
-  margin-top: var(--toc-gap, 77px);
-}
-.reveal ul.toc > li::before {
-  content: none;
-}
+/* Blocks: gray title and body under a colored rule */
+.reveal .block { border-top: 3px solid var(--blue); font-size: 0.8333em; }
+.reveal .block.alert-block { border-color: var(--vermillion); }
+.reveal .block.example-block { border-color: var(--green); }
+.reveal .block > * { padding: 0.3em 0.45em; background: var(--fill); }
+.reveal .block > strong { display: block; background: #e8e8e8; }
 
-/* ---- Blocks: gray title and body under a colored top rule ---- */
-.reveal .block {
-  margin-top: 66px;
-  border-top: var(--line) solid var(--oi-blue);
-}
-.reveal .block.alert-block {
-  border-top-color: var(--oi-vermillion);
-}
-.reveal .block.example-block {
-  border-top-color: var(--oi-green);
-}
-.reveal .block:last-child {
-  margin-bottom: 57px;
-}
-.reveal .block-title,
-.reveal .block-body {
-  line-height: 26px;
-}
-.reveal .block-title {
-  padding: 8px;
-  background: var(--block-title-bg);
-  font-weight: 700;
-}
-.reveal .block-body {
-  /* --lines: body height in text lines, set per block when it wraps */
-  padding: 6px 8px 5px;
-  height: calc(var(--lines, 1) * 26px);
-  box-sizing: content-box;
-  background: var(--block-body-bg);
-}
+/* Two columns; stacked in a narrow window */
+.reveal .columns { display: flex; gap: 40px; align-items: flex-start; }
+.reveal .columns > * { flex: 1 1 0; min-width: 0; }
+.reveal.narrow .columns { flex-direction: column; gap: 20px; }
+.reveal.narrow .columns > * { flex: none; width: 100%; }
 
-/* ---- Columns, figures, credits ---- */
-.reveal .columns {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.reveal .columns > .col-46 {
-  width: 46%;
-}
-.reveal .columns > .col-52 {
-  width: 52%;
-}
-.reveal .columns ul {
-  margin-top: -10px;
-}
-.reveal .columns li {
-  margin-top: 7px;
-}
+.reveal figure { margin: 0; }
 .reveal img {
-  border: 0;
-  margin: 0;
-  box-shadow: none;
-  background: none;
-  max-width: 100%;
   display: block;
-}
-.reveal .credit {
-  margin-top: 19px;
-  font-size: var(--fs-script);
-  color: var(--muted);
-}
-
-/* ---- Tables: booktabs-style rules ---- */
-.reveal table {
-  border-collapse: collapse;
+  max-width: 100%;
+  max-height: calc((var(--height, 720px) - 260px) * var(--fit, 1));
   margin: 0 auto;
-  font-size: inherit;
-}
-.reveal th,
-.reveal td {
-  padding: 0 17px;
-  text-align: left;
-  border: 0;
-  font-weight: 400;
-}
-.reveal th:first-child,
-.reveal td:first-child {
-  padding-left: 0;
-}
-.reveal th:last-child,
-.reveal td:last-child {
-  padding-right: 0;
-}
-.reveal th {
-  padding-top: 9px;
-  padding-bottom: 8px;
-}
-.reveal tbody tr:first-child td {
-  padding-top: 9px;
-}
-.reveal tbody tr:last-child td {
-  padding-bottom: 7px;
-}
-.reveal table .num {
-  text-align: right;
-}
-.reveal thead tr:first-child {
-  border-top: 2px solid var(--ink);
-}
-.reveal thead tr:last-child {
-  border-bottom: 1px solid var(--ink);
-}
-.reveal tbody tr:last-child {
-  border-bottom: 2px solid var(--ink);
 }
 .reveal .caption {
-  margin-top: 27px;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: 0.5625em;
+  color: var(--muted);
   text-align: center;
 }
 
-.reveal code {
-  font-family: var(--font-mono);
+/* Tables: top, header, and bottom rules only */
+.reveal table {
+  margin-left: auto;
+  margin-right: auto;
+  border-collapse: collapse;
+  border-top: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  font-size: 0.8333em;
 }
+.reveal th, .reveal td {
+  padding: 0.25em 0.7em;
+  border: 0;
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.reveal.narrow th, .reveal.narrow td { padding: 0.25em 0.4em; }
+.reveal thead { border-bottom: 1px solid var(--muted); }
+.reveal .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* ---- Math (KaTeX, Computer Modern like the PDF) ---- */
-.reveal .katex {
-  font-size: 1em;
-}
-.reveal .katex-display {
-  margin: 33px 0 27px;
-}
-.reveal .align .katex-display {
-  margin-top: 25px;
-}
+.reveal .katex { font-size: 1em; }
+.reveal .katex-display { margin: 0; overflow: auto hidden; padding: 2px 0; }
 
-/* ---- Code: boxed; token colors match the listings style in template.tex ---- */
-.reveal .codebox {
-  margin-top: 20px;
-  background: var(--code-bg);
-}
+/* Code */
 .reveal pre {
   width: 100%;
-  margin: 0;
+  margin-bottom: 0;
   box-shadow: none;
-  font: 21.8px / 30.7px var(--font-mono);
+  font: 0.65em / 1.4 var(--mono);
 }
 .reveal pre code {
   display: block;
-  padding: 8px 20px;
   max-height: none;
-  overflow: hidden;
+  padding: 0.6em 0.9em;
+  background: var(--fill);
+  color: var(--black);
   font: inherit;
-  color: var(--oi-black);
-  background: transparent;
-  white-space: pre;
-  tab-size: 4;
 }
-.hljs {
-  background: transparent;
-  color: var(--oi-black);
-}
-.hljs-keyword,
-.hljs-built_in,
-.hljs-literal,
-.hljs-type {
-  color: var(--oi-blue);
+.reveal.narrow pre code { white-space: pre-wrap; }
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-type {
+  color: var(--blue);
   font-weight: 700;
 }
-.hljs-string,
-.hljs-regexp {
-  color: var(--oi-vermillion);
-}
-.hljs-comment {
-  color: var(--muted);
-  font-style: italic;
-}
-.hljs-number,
-.hljs-title,
-.hljs-params,
-.hljs-variable,
-.hljs-attr {
-  color: var(--oi-black);
-  font-weight: 400;
-}
+.hljs-string, .hljs-regexp { color: var(--vermillion); }
+.hljs-comment { color: var(--muted); font-style: italic; }
 
-/* ---- Palette swatches: 4 columns of 3.3 x 1.4 cm chips ---- */
+/* Palette swatches: as many columns as fit */
 .reveal .swatches {
-  width: 1116px;
-  margin: 54px auto 0;
   display: grid;
-  grid-template-columns: repeat(4, 264px);
-  grid-auto-rows: 232px;
-  column-gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(7.4em, 1fr));
+  gap: 0.8em 0.6em;
+  font-size: 0.8333em;
 }
-.reveal .swatch .chip {
-  height: 112px;
+.reveal .swatches div { border-top: 3.5em solid var(--c); }
+.reveal .swatches code { display: block; font: 0.85em var(--mono); }
+
+/* ---- Footer: date, text, slide number (added by the script) ---- */
+.reveal .footer {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  font-size: 16px;
+  line-height: 18px;
+  color: var(--muted);
 }
-.reveal .chip-orange {
-  background: var(--oi-orange);
+.reveal .footer span:nth-child(2) { text-align: center; }
+.reveal .footer span:nth-child(3) { text-align: right; }
+
+/* ---- Handout (?handout): three slides per A4 or Letter page, with lines
+   for notes ---- */
+.handout, .handout body { height: auto; overflow: visible; }
+.sheet { width: 182mm; margin: 0 auto; }
+.sheet .row {
+  display: flex;
+  gap: 6mm;
+  margin-bottom: 18mm;
+  break-inside: avoid;
 }
-.reveal .chip-sky {
-  background: var(--oi-sky);
+.sheet .row:nth-child(3n) { margin-bottom: 0; break-after: page; }
+.sheet .thumb {
+  width: 120mm;
+  height: 67.5mm;
+  overflow: hidden;
+  border: 1px solid var(--rule); /* an outline would bleed onto the page before */
 }
-.reveal .chip-green {
-  background: var(--oi-green);
+.sheet .reveal {
+  width: 1280px;
+  height: 720px;
+  zoom: 0.3543; /* 120 mm wide; a transform would widen the printed page */
 }
-.reveal .chip-yellow {
-  background: var(--oi-yellow);
-}
-.reveal .chip-blue {
-  background: var(--oi-blue);
-}
-.reveal .chip-vermillion {
-  background: var(--oi-vermillion);
-}
-.reveal .chip-purple {
-  background: var(--oi-purple);
-}
-.reveal .chip-black {
-  background: var(--oi-black);
-}
-.reveal .swatch .name {
-  margin-top: -2px;
-  font-size: var(--fs-small);
-  line-height: 1.2;
-}
-.reveal .swatch .hex {
-  margin-top: 8px;
-  font: var(--fs-foot) / 1.2 var(--font-mono);
-}
+.sheet .lines { flex: 1; display: flex; flex-direction: column; }
+.sheet .lines i { flex: 1; border-bottom: 1px solid var(--rule); }
   </style>
 </head>
 <body>
 <div class="reveal">
-  <!-- Optional left footer, empty by default: add data-footer="Ou • Slide template" to the next tag
-       (same as \footertext{...} in the LaTeX template) -->
-  <div class="slides">
+  <!-- Footer, as in PowerPoint's Header & Footer: data-number shows slide
+       numbers; add data-date="2026-12-01" or data-footer="Ou • Talk" to show
+       a date or a footer text. data-nonumber on a slide hides its footer. -->
+  <div class="slides" data-number>
 
-    <!-- Title page: \maketitle -->
-    <section class="titlepage" data-nonumber>
+    <section class="title" data-nonumber>
       <h1>Slide Template</h1>
-      <p class="subtitle">One template for XeLaTeX and reveal.js</p>
-      <hr>
-      <p class="author">Jen-Hsiang Ou, Ph.D.</p>
-      <p class="date">2026-10-29</p>
-      <p class="institute">Department of Medical Genetics, National Taiwan University Hospital</p>
+      <div class="subtitle">
+        <p>One template for PowerPoint and reveal.js</p>
+        <p>Jen-Hsiang Ou, Ph.D.</p>
+        <p>Department of Medical Genetics, National Taiwan University Hospital</p>
+      </div>
+      <aside class="notes">標題頁（title）：標題在灰色分隔線上方，下方依序是副標題、作者與單位。此頁不顯示 footer。</aside>
     </section>
 
-    <!-- \tableofcontents -->
     <section>
-      <h2 class="frametitle">Outline</h2>
-      <div class="frame-body">
-        <ul class="toc">
+      <h2>Outline</h2>
+      <div class="body">
+        <ul>
           <li>Text and blocks</li>
           <li>Figures and tables</li>
           <li>Equations and code</li>
         </ul>
       </div>
+      <aside class="notes">大綱頁：列出三個段落，分別是文字與 block、圖與表、equation 與 code。</aside>
     </section>
 
-    <!-- \section{...}: section page -->
-    <section class="sectionpage" data-nonumber>
-      <div class="inner"><h2>Text and blocks</h2><div class="bar"></div></div>
+    <section class="section">
+      <h2>Text and blocks</h2>
+      <div class="subtitle"><p>Lists, emphasis, and blocks</p></div>
+      <aside class="notes">段落頁（section）：段落名稱在分隔線上方，下方灰字是一句說明。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Lists and emphasis</h2>
-      <div class="frame-body">
+      <h2>Lists and emphasis</h2>
+      <div class="body">
         <ul>
-          <li>Plain text is Noto Sans, with <span class="alert">vermillion</span> for alerts and <em>italics</em> for terms</li>
-          <li>繁體中文可直接輸入，technical terms 保留 English</li>
+          <li>Plain text with <span class="alert">vermillion</span> for alerts and <em>italics</em> for terms</li>
+          <li lang="zh-TW">繁體中文可直接輸入，technical terms 保留 English</li>
           <li>Nested lists
             <ul>
-              <li>Second level keeps the same line spacing</li>
-              <li>Third level is rarely needed</li>
+              <li>Second level
+                <ul><li>Third level is rarely needed</li></ul>
+              </li>
             </ul>
           </li>
           <li>Numbered steps
@@ -581,52 +311,55 @@ body {
           </li>
         </ul>
       </div>
+      <aside class="notes">示範清單與強調樣式：vermillion 用於警示，斜體用於術語。清單最多三層，編號清單示範三個步驟：alignment、variant calling 與 annotation。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Blocks</h2>
-      <div class="frame-body">
+      <h2>Blocks</h2>
+      <div class="body">
         <div class="block">
-          <div class="block-title">Definition</div>
-          <div class="block-body">The Phred score $Q$ of a base call is $Q = -10\log_{10} P_{\mathrm{error}}$.</div>
+          <strong>Definition</strong>
+          <p>The Phred score $Q$ of a base call is $Q = -10\log_{10} P_{\mathrm{error}}$.</p>
         </div>
         <div class="block alert-block">
-          <div class="block-title">Warning</div>
-          <div class="block-body">Check the genome build before you merge coordinates from two tables.</div>
+          <strong>Warning</strong>
+          <p>Check the genome build before you merge coordinates from two tables.</p>
         </div>
         <div class="block example-block">
-          <div class="block-title">Example</div>
-          <div class="block-body">$Q = 30$ corresponds to one expected error in 1,000 base calls.</div>
+          <strong>Example</strong>
+          <p>$Q = 30$ corresponds to one expected error in 1,000 base calls.</p>
         </div>
       </div>
+      <aside class="notes">三種 block：藍色是定義（Phred score），vermillion 是警告（合併座標前先確認 genome build），綠色是範例（Q = 30 代表每 1,000 個 base call 預期 1 個錯誤）。</aside>
     </section>
 
-    <section class="sectionpage" data-nonumber>
-      <div class="inner"><h2>Figures and tables</h2><div class="bar"></div></div>
+    <section class="section">
+      <h2>Figures and tables</h2>
+      <div class="subtitle"><p>Two columns, captions, and rules</p></div>
+      <aside class="notes">段落頁：圖與表。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Figure with text</h2>
-      <div class="frame-body">
+      <h2>Figure with text</h2>
+      <div class="body">
         <div class="columns">
-          <div class="col-46">
-            <ul>
-              <li>Concordance rises with depth</li>
-              <li>Method C reaches 99% at 20×</li>
-              <li>Lines differ by color, marker, and dash</li>
-            </ul>
-          </div>
-          <div class="col-52">
-            <img src="../figures/demo-concordance.png" alt="Genotype concordance versus mean depth for three methods (simulated data)">
-            <p class="credit">Simulated data, for layout only.</p>
-          </div>
+          <ul>
+            <li>Concordance rises with depth</li>
+            <li>Method C reaches 99% at 20×</li>
+            <li>Lines differ by color, marker, and dash</li>
+          </ul>
+          <figure>
+            <img src="demo-concordance.png" alt="Genotype concordance versus mean depth for three methods (simulated data)">
+            <figcaption class="caption">Simulated data, for layout only.</figcaption>
+          </figure>
         </div>
       </div>
+      <aside class="notes">圖文並列（columns）：左側三點說明，右側是圖；窄視窗時改為上下排列。圖是 simulated data，三種方法的 genotype concordance 隨 mean depth 上升。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Table</h2>
-      <div class="frame-body">
+      <h2>Table</h2>
+      <div class="body">
         <table>
           <thead>
             <tr><th>Caller</th><th class="num">Precision (%)</th><th class="num">Recall (%)</th><th class="num">F1 (%)</th></tr>
@@ -637,60 +370,67 @@ body {
             <tr><td>Method C</td><td class="num">99.0</td><td class="num">97.8</td><td class="num">98.4</td></tr>
           </tbody>
         </table>
-        <p class="caption muted">Simulated values for layout only.</p>
+        <p class="caption">Simulated values for layout only.</p>
       </div>
+      <aside class="notes">表格只保留上、中、下三條橫線，數值靠右對齊。表中是模擬數值，比較三個 variant caller 的 precision、recall 與 F1。</aside>
     </section>
 
-    <section class="sectionpage" data-nonumber>
-      <div class="inner"><h2>Equations and code</h2><div class="bar"></div></div>
+    <section class="section">
+      <h2>Equations and code</h2>
+      <div class="subtitle"><p>KaTeX, highlighted code, and the palette</p></div>
+      <aside class="notes">段落頁：equation 與 code。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Equations</h2>
-      <div class="frame-body">
+      <h2>Equations</h2>
+      <div class="body">
         <p>Hardy-Weinberg genotype frequencies for allele frequencies $p + q = 1$:</p>
-        $$p^2 + 2pq + q^2 = 1$$
+        <div>$$p^2 + 2pq + q^2 = 1$$</div>
         <p>Posterior probability of genotype $G$ given reads $D$:</p>
-        <div class="align">$$\begin{aligned}
-          P(G \mid D) &= \frac{P(D \mid G)\,P(G)}{\sum_{g} P(D \mid g)\,P(g)} \\
-          F_1 &= \frac{2\,\mathrm{TP}}{2\,\mathrm{TP} + \mathrm{FP} + \mathrm{FN}}
+        <div>$$\begin{aligned}
+          P(G \mid D) &amp;= \frac{P(D \mid G)\,P(G)}{\sum_{g} P(D \mid g)\,P(g)} \\
+          F_1 &amp;= \frac{2\,\mathrm{TP}}{2\,\mathrm{TP} + \mathrm{FP} + \mathrm{FN}}
         \end{aligned}$$</div>
       </div>
+      <aside class="notes">Equation 頁：Hardy-Weinberg equilibrium 的 genotype frequency、給定 reads D 時 genotype G 的 posterior probability，以及 F1 score。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Code</h2>
-      <div class="frame-body">
-        <div class="codebox"><pre><code class="language-python" data-trim data-noescape>import pysam
+      <h2>Code</h2>
+      <div class="body">
+        <pre><code class="language-python" data-trim data-noescape>import pysam
 
 def count_pass(path: str, min_qual: float = 30.0) -> int:
     # Count PASS records with QUAL >= min_qual
     with pysam.VariantFile(path) as vcf:
-        return sum(1 for rec in vcf if rec.qual >= min_qual)</code></pre></div>
-        <div class="codebox"><pre><code class="language-bash" data-trim data-noescape># Keep PASS variants and index the result
+        return sum(1 for rec in vcf if rec.qual >= min_qual)</code></pre>
+        <pre><code class="language-bash" data-trim data-noescape># Keep PASS variants and index the result
 bcftools view -f PASS -Oz -o pass.vcf.gz calls.vcf.gz
-tabix -p vcf pass.vcf.gz</code></pre></div>
+tabix -p vcf pass.vcf.gz</code></pre>
       </div>
+      <aside class="notes">Code 頁：上方用 pysam 計算 PASS record 數，下方用 bcftools 篩選 PASS variant，再用 tabix 建立 index。</aside>
     </section>
 
     <section>
-      <h2 class="frametitle">Palette</h2>
-      <div class="frame-body">
+      <h2>Palette</h2>
+      <div class="body">
         <div class="swatches">
-          <div class="swatch"><div class="chip chip-orange"></div><div class="name">Orange</div><div class="hex">#E69F00</div></div>
-          <div class="swatch"><div class="chip chip-sky"></div><div class="name">Sky blue</div><div class="hex">#56B4E9</div></div>
-          <div class="swatch"><div class="chip chip-green"></div><div class="name">Bluish green</div><div class="hex">#009E73</div></div>
-          <div class="swatch"><div class="chip chip-yellow"></div><div class="name">Yellow</div><div class="hex">#F0E442</div></div>
-          <div class="swatch"><div class="chip chip-blue"></div><div class="name">Blue</div><div class="hex">#0072B2</div></div>
-          <div class="swatch"><div class="chip chip-vermillion"></div><div class="name">Vermillion</div><div class="hex">#D55E00</div></div>
-          <div class="swatch"><div class="chip chip-purple"></div><div class="name">Reddish purple</div><div class="hex">#CC79A7</div></div>
-          <div class="swatch"><div class="chip chip-black"></div><div class="name">Black</div><div class="hex">#000000</div></div>
+          <div style="--c: var(--blue)">Blue<code>#0072B2</code></div>
+          <div style="--c: var(--vermillion)">Vermillion<code>#D55E00</code></div>
+          <div style="--c: var(--green)">Bluish green<code>#009E73</code></div>
+          <div style="--c: var(--orange)">Orange<code>#E69F00</code></div>
+          <div style="--c: var(--sky)">Sky blue<code>#56B4E9</code></div>
+          <div style="--c: var(--purple)">Reddish purple<code>#CC79A7</code></div>
+          <div style="--c: var(--yellow)">Yellow<code>#F0E442</code></div>
+          <div style="--c: var(--black)">Black<code>#000000</code></div>
         </div>
       </div>
+      <aside class="notes">配色頁：Okabe-Ito palette 的八個顏色與 hex code，適合色覺辨認障礙者。前六個是 PowerPoint theme 的 accent 色。</aside>
     </section>
 
-    <section class="standout" data-nonumber>
-      <div class="frame-body"><div class="standout-text">Thank you</div></div>
+    <section class="section">
+      <h2>Thank you</h2>
+      <aside class="notes">結束頁：沿用段落頁版面。</aside>
     </section>
 
   </div>
@@ -702,92 +442,152 @@ tabix -p vcf pass.vcf.gz</code></pre></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
 <script>
 /**
- * @fileoverview Starts reveal.js with the mark-academic-slide settings and adds
- * the frame counter, the progress line, and the footer.
- *
- * As in Beamer, slides marked `data-nonumber` (title, section, standout) are
- * not counted. The browser tab shows the presenter's name, taken from the
- * `.author` line of the title page. Load reveal.js and its highlight, math,
- * and notes plugins first, then call `markAcademicSlide()`.
+ * @fileoverview Starts reveal.js on a slide that follows the window's aspect
+ * ratio, adds the footer, and shrinks the text of slides that would overflow.
+ * With ?handout it lays the slides out for printing with room for notes.
  */
 
+const deck = document.querySelector('.reveal');
+const handout = /handout/i.test(window.location.search);
+const printing = handout || /print-pdf/i.test(window.location.search);
+
 /**
- * Initializes reveal.js on the 1280 x 720 design grid and decorates the slides.
- * Reveal scales the grid to the window; the CSS never uses viewport units.
- *
- * @return {!Promise<void>} Resolves when the slides are decorated.
+ * Slide size for the window: 720 px high when wider than 16:9, 1280 px wide
+ * down to 4:3, and narrower slides (so larger text) for upright screens.
+ * Printing always uses 1280 x 720.
+ * @return {{width: number, height: number}}
  */
-function markAcademicSlide() {
-  return Reveal.initialize({
-    width: 1280,
-    height: 720,
-    margin: 0,
-    minScale: 0.1,
-    maxScale: 4,
-    center: false,
-    controls: false,
-    progress: false,
-    slideNumber: false,
-    hash: true,
-    transition: 'none',
-    backgroundTransition: 'none',
-    pdfSeparateFragments: false,
-    katex: {version: '0.19.1', trust: false},
-    plugins: [RevealHighlight, RevealMath.KaTeX, RevealNotes],
-  }).then(decorateSlides);
+function slideSize() {
+  const ratio = window.innerWidth / window.innerHeight || 16 / 9;
+  if (printing) {
+    return {width: 1280, height: 720};
+  }
+  if (ratio >= 16 / 9) {
+    return {width: Math.round(720 * Math.min(ratio, 2.4)), height: 720};
+  }
+  const width = Math.round(Math.max(720, Math.min(1280, 960 * ratio)));
+  return {width, height: Math.round(Math.min(width / ratio, 1600))};
 }
 
-/**
- * Sets `--p` (progress, 0 to 1) on every slide and appends a footer with the
- * left text (`data-footer` on `.slides`) and the frame number "n/N" to each
- * counted slide. Also sets the tab title to the presenter's name.
- */
-function decorateSlides() {
-  const root = document.querySelector('.reveal .slides');
-  const footerText = root.getAttribute('data-footer') || '';
-  const slides = Array.from(root.querySelectorAll(':scope > section'));
-  const total = slides.filter(isCounted).length;
-  const author = root.querySelector('.author');
-  if (author) {
-    document.title = author.textContent.trim();
+/** Sets the CSS values that depend on the slide size. */
+function styleFor({width, height}) {
+  deck.classList.toggle('narrow', width < 1000);
+  deck.style.setProperty('--height', `${height}px`);
+}
+
+/** Reduces the text size of one slide, down to 55%, until its body fits. */
+function fit(slide) {
+  const body = slide && slide.querySelector('.body');
+  if (!body) {
+    return;
   }
-  let count = 0;
-  for (const slide of slides) {
-    if (isCounted(slide)) {
-      count += 1;
-    }
-    slide.style.setProperty('--p', count / total);
-    if (isCounted(slide)) {
-      slide.appendChild(makeFooter(footerText, `${count}/${total}`));
+  for (let scale = 1; scale > 0.54; scale -= 0.05) {
+    body.style.setProperty('--fit', scale);
+    if (body.scrollHeight <= body.clientHeight + 1 &&
+        body.scrollWidth <= body.clientWidth + 1) {
+      break;
     }
   }
 }
 
-/**
- * @param {!Element} slide
- * @return {boolean} Whether the slide counts in the frame numbering.
- */
-function isCounted(slide) {
-  return !slide.hasAttribute('data-nonumber');
-}
-
-/**
- * @param {string} left Footer text on the left.
- * @param {string} right Frame number on the right.
- * @return {!Element} The footer element.
- */
-function makeFooter(left, right) {
-  const footer = document.createElement('div');
-  footer.className = 'footer';
-  for (const text of [left, right]) {
-    const span = document.createElement('span');
-    span.textContent = text;
-    footer.appendChild(span);
+/** Appends date, footer text, and slide number, and names the browser tab. */
+function addFooters() {
+  const root = deck.querySelector('.slides');
+  const {date = '', footer = ''} = root.dataset;
+  const numbered = root.hasAttribute('data-number');
+  root.querySelectorAll(':scope > section').forEach((slide, i) => {
+    if (slide.hasAttribute('data-nonumber') ||
+        !(date || footer || numbered)) {
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = 'footer';
+    for (const text of [date, footer, numbered ? i + 1 : '']) {
+      row.appendChild(document.createElement('span')).textContent = text;
+    }
+    slide.appendChild(row);
+  });
+  const title = root.querySelector('h1');
+  if (title) {
+    document.title = title.textContent.trim();
   }
-  return footer;
 }
 
-markAcademicSlide();
+/** Waits up to 5 s for the math plugin, which renders after reveal.js. */
+async function mathRendered() {
+  for (let i = 0; i < 100 && !deck.querySelector('.katex'); i++) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+/** Replaces the deck with pages of three slides and ruled note lines. */
+async function makeHandout() {
+  if (/\$/.test(deck.textContent)) {
+    await mathRendered();
+  }
+  const sheet = document.createElement('div');
+  sheet.className = 'sheet';
+  for (const slide of deck.querySelectorAll('.slides > section')) {
+    const copy = slide.cloneNode(true);
+    copy.removeAttribute('style');
+    copy.removeAttribute('hidden');
+    copy.classList.remove('past', 'future');
+    copy.classList.add('present');
+    sheet.insertAdjacentHTML('beforeend',
+        '<div class="row"><div class="thumb"><div class="reveal">' +
+        '<div class="slides"></div></div></div>' +
+        `<div class="lines">${'<i></i>'.repeat(8)}</div></div>`);
+    sheet.lastElementChild.querySelector('.slides').append(copy);
+  }
+  Reveal.destroy();
+  deck.remove();
+  document.body.className = '';
+  // "print-pdf" switches off reveal.js's plain-paper print styles.
+  document.documentElement.className = 'print-pdf handout';
+  document.head.insertAdjacentHTML('beforeend',
+      '<style>@page { size: auto; margin: 14mm; }</style>');
+  document.body.append(sheet);
+  await Promise.all(Array.from(sheet.querySelectorAll('img'),
+      (image) => image.decode().catch(() => {})));
+  sheet.querySelectorAll('section').forEach(fit);
+}
+
+const size = slideSize();
+styleFor(size);
+Reveal.initialize({
+  ...size,
+  margin: 0,
+  minScale: 0.1,
+  maxScale: 8,
+  center: false,
+  controls: window.matchMedia('(pointer: coarse)').matches,
+  progress: false,
+  hash: true,
+  transition: 'none',
+  backgroundTransition: 'none',
+  scrollActivationWidth: 0, // keep slides; they already fit narrow screens
+  pdfSeparateFragments: false,
+  katex: {version: '0.19.1', trust: false},
+  plugins: [RevealHighlight, RevealMath.KaTeX, RevealNotes],
+}).then(() => {
+  addFooters();
+  if (handout) {
+    makeHandout();
+    return;
+  }
+  const refit = () => fit(Reveal.getCurrentSlide());
+  Reveal.on('slidechanged', refit);
+  Reveal.on('pdf-ready', () => deck.querySelectorAll('section').forEach(fit));
+  // Fonts, images, and equations change the height after the first layout.
+  window.addEventListener('load', refit);
+  window.addEventListener('resize', () => {
+    const next = slideSize();
+    styleFor(next);
+    Reveal.configure(next);
+    refit();
+  });
+  refit();
+});
 </script>
 </body>
 </html>
