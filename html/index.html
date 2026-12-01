@@ -16,7 +16,8 @@
   /* Theme colors of the PowerPoint template (Okabe-Ito accents) */
   --ink: #1f2328;
   --muted: #4d5258;
-  --rule: #9aa0a6; /* title rules, as PowerPoint renders the .potx */
+  --rule: #9aa0a6; /* handout borders and note lines */
+  --title: #003959; /* titles: the theme blue, 50% darker */
   --fill: #f5f5f5;
   --blue: #0072b2;
   --vermillion: #d55e00;
@@ -36,7 +37,7 @@
 /* ---- Base ---- */
 html, body { background: #fff; }
 .reveal {
-  --edge: 97.6px; /* left and right edge of text, rules, and footer */
+  --edge: 97.6px; /* left and right edge of text and footer */
   font: 400 32px / 1.15 var(--sans);
   color: var(--ink);
 }
@@ -63,7 +64,7 @@ html, body { background: #fff; }
 .reveal .progress { display: none; }
 .reveal .controls { color: var(--muted); }
 
-/* ---- Titles sit on a gray rule ---- */
+/* ---- Titles ---- */
 .reveal h1,
 .reveal h2 {
   flex: none;
@@ -72,10 +73,9 @@ html, body { background: #fff; }
   justify-content: flex-end;
   box-sizing: border-box;
   margin: 0 var(--edge);
-  padding: 0 0 13px;
-  border-bottom: 2px solid var(--rule);
+  padding: 0 0 15px;
   font: 700 37.3px / 0.97 var(--sans);
-  color: var(--ink);
+  color: var(--title);
   text-transform: none;
   letter-spacing: 0;
   text-shadow: none;
@@ -83,14 +83,15 @@ html, body { background: #fff; }
 .reveal h2 { height: 118px; }
 
 /* ---- Title page, section page ---- */
-.reveal section.title h1 { height: 51.95%; padding-bottom: 8px; }
-.reveal section.section h2 { height: 66.8%; padding-bottom: 9px; }
+.reveal section.title h1 { height: 51.95%; padding-bottom: 10px; font-size: 53.3px; }
+.reveal section.section h2 { height: 66.8%; padding-bottom: 11px; font-size: 48px; }
 .reveal .subtitle {
   margin: 0 var(--edge);
   padding-top: 14px;
   font-size: 26.7px;
 }
 .reveal .subtitle p + p { margin-top: 14px; }
+.reveal section.title .subtitle { padding-top: 30px; }
 .reveal section.section .subtitle {
   padding-top: 16px;
   color: var(--muted);
@@ -268,7 +269,7 @@ html, body { background: #fff; }
         <p>Jen-Hsiang Ou, Ph.D.</p>
         <p>Department of Medical Genetics, National Taiwan University Hospital</p>
       </div>
-      <aside class="notes">標題頁（title）：標題在灰色分隔線上方，下方依序是副標題、作者與單位。此頁不顯示 footer。</aside>
+      <aside class="notes">標題頁（title）：最上方是標題，下方依序是副標題、作者與單位。此頁不顯示 footer。</aside>
     </section>
 
     <section>
@@ -286,7 +287,7 @@ html, body { background: #fff; }
     <section class="section">
       <h2>Text and blocks</h2>
       <div class="subtitle"><p>Lists, emphasis, and blocks</p></div>
-      <aside class="notes">段落頁（section）：段落名稱在分隔線上方，下方灰字是一句說明。</aside>
+      <aside class="notes">段落頁（section）：上方是段落名稱，下方灰字是一句說明。</aside>
     </section>
 
     <section>

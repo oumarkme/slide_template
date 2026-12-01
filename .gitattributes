@@ -1,3 +1,4 @@
 # Text files are checked out with CRLF; the repository stores LF.
 * text=auto eol=crlf
 *.potx binary
+*.pptx binary

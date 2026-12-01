@@ -2,9 +2,9 @@
 
 A 16:9 slide template for academic talks in two formats: PowerPoint and HTML (reveal.js).
 
-Version 1.1.0. MIT license.
+Version 1.2.0. MIT license.
 
-Both formats share white pages, titles on a thin gray rule, the Okabe-Ito color palette, and the same positions and type sizes. Slides are numbered, and both print with lines for notes.
+Both formats share white pages, bold dark blue titles, the Okabe-Ito color palette, and the same positions and type sizes. Slides are numbered, and both print with lines for notes.
 
 ## Quick start
 
@@ -14,14 +14,14 @@ git clone https://github.com/oumarkme/slide_template.git
 
 | Format | Start | Needs |
 |---|---|---|
-| PowerPoint | Double-click `pptx/template.potx`. PowerPoint opens a new copy, so the template stays unchanged. | PowerPoint |
+| PowerPoint | Double-click `pptx/template.potx`; PowerPoint opens a new copy, so the template stays unchanged. Or copy `pptx/template.pptx` and edit the copy. | PowerPoint |
 | HTML | Open `html/index.html` in a browser. | A browser and a network connection |
 
 ## Contents
 
 | Path | Content |
 |---|---|
-| `pptx/` | `template.potx` with four layouts: Title Slide, Title and Content, Section Header, and Blank. |
+| `pptx/` | `template.potx` and `template.pptx`, the same design with six layouts: Title Slide, Title and Content, Section Header, Two Content, Title Only, and Blank. |
 | `html/` | `index.html` (theme, script, and a 13-slide demo deck in one file) and its simulated demo figure. |
 | `tools/` | A screenshot check for the HTML deck and the script that draws the demo figure. |
 
@@ -36,7 +36,7 @@ The HTML handout puts three slides on each page with eight note lines beside eac
 
 ## PowerPoint deck
 
-Add slides from the four layouts (Home > New Slide). New slides carry a slide number, except the title slide. To show a date or a footer text, use Insert > Header & Footer.
+Add slides from the six layouts (Home > New Slide). Use Title Only for a slide built around one figure, with a title that states the finding in at most two lines. New slides carry a slide number, except the title slide. To show a date or a footer text, use Insert > Header & Footer.
 
 ## HTML deck
 
@@ -78,9 +78,9 @@ If a slide's content does not fit, its text shrinks to as little as 55%. Split s
 
 Positions are px on the 1280 x 720 grid; 1 pt is 4/3 px.
 
-* Left and right edge of text, rules, and footer: 97.6 px from the slide edge.
-* Title rule: 1.25 pt (about 2 px), gray `#9AA0A6`.
-* Type: 28 pt bold titles; 24, 20, and 18 pt for list levels 1 to 3; 12 pt footer. Body line spacing is single.
+* Left and right edge of text and footer: 97.6 px from the slide edge.
+* Titles: bold, dark blue `#003959` (the theme blue, 50% darker); 40 pt on the title slide, 36 pt on section headers, and 28 pt elsewhere.
+* Other type: 24, 20, and 18 pt for list levels 1 to 3; 12 pt footer. Body line spacing is single.
 * Text is `#1F2328`; footer and section descriptions are `#4D5258`.
 * Theme accents: blue `#0072B2`, vermillion `#D55E00`, bluish green `#009E73`, orange `#E69F00`, sky blue `#56B4E9`, and reddish purple `#CC79A7`.
 
