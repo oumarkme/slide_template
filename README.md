@@ -34,6 +34,10 @@ git clone https://github.com/oumarkme/slide_template.git
 
 The HTML handout puts three slides on each page with eight note lines beside each one. Chrome keeps the fills and rules without the "Background graphics" option. Slide numbers are on by default; the title slide has none.
 
+## PowerPoint deck
+
+Add slides from the four layouts (Home > New Slide). New slides carry a slide number, except the title slide. To show a date or a footer text, use Insert > Header & Footer.
+
 ## HTML deck
 
 Copy `html/index.html` and put your images next to it. Each slide is one `<section>`. Leave the `<style>` and `<script>` blocks unchanged.
@@ -84,10 +88,10 @@ Positions are px on the 1280 x 720 grid; 1 pt is 4/3 px.
 
 | Format | Latin | Traditional Chinese | Code |
 |---|---|---|---|
-| PowerPoint | Aptos | Microsoft JhengHei | |
+| PowerPoint | Aptos | Microsoft JhengHei | Not set by the template |
 | HTML | Arial (fallback Helvetica, Liberation Sans) | Microsoft JhengHei, PingFang TC, or Noto Sans CJK TC | Consolas, Menlo, or DejaVu Sans Mono |
 
-The HTML deck uses installed fonts only. Line breaks differ between the formats because Arial is wider than Aptos. Aptos is a Microsoft cloud font; older or offline PowerPoint may substitute it. reveal.js 6.0.2 and KaTeX 0.19.1 load from jsDelivr.
+In the HTML deck, text and code use installed fonts, and math uses the KaTeX fonts. Line breaks differ between the formats because Arial is wider than Aptos. Aptos is a Microsoft cloud font; older or offline PowerPoint may substitute it. reveal.js 6.0.2 and KaTeX 0.19.1 load from jsDelivr.
 
 ## Test
 
